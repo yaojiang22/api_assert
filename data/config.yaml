@@ -1,0 +1,45 @@
+# 环境配置
+environment: dev
+
+# 各环境地址
+dev:
+  base_url: https://httpbin.org
+  time_out: 10
+
+staging:
+  base_url: https://staging.httpbin.org
+  time_out: 15
+
+# 测试账号（示例）
+test_accounts:
+  - username: test_user1
+    password: pass123
+  - username: test_user2
+    password: pass456
+
+phone_valid_api:
+  name: 手机归属地区api校验
+  steps:
+    - request:
+        method: get
+        url: https://apis.juhe.cn/mobile/get
+        params:
+          phone: 18888888888
+          key: cc4c955e2e541969bcf0f5f9eb0b1540
+          dtype: json
+    - response:
+        status_code: 200
+        json:
+          resultcode: '200'
+          reason: 'Return Successd!'
+          error_code: 0
+          result: "*"  # 任何内容都匹配
+#TODO关键信息隐藏
+mock_server:
+  base_url: "http://127.0.0.1:5000"
+  test_account:
+    username: "admin"
+    password: "123456"
+  wrong_account:
+    username: "admin"
+    password: "wrong"
