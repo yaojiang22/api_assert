@@ -37,5 +37,29 @@ from utils.config_loader import config
 # print(resp.json()['resultcode'])
 
 
-response = requests.request('GET','http://127.0.0.1:5000//api/order/list')
-print(response)
+# response = requests.request('GET','http://127.0.0.1:5000//api/order/list')
+# print(response)
+
+# def assert_field_exists(data, field,default=None):
+#     result=False
+#     if '.' in field:
+#         keys=field.split('.')
+#         key = keys[-1]
+#         value = data
+#         for k in keys:
+#             if isinstance(value,dict):
+#                 if key in value.keys():
+#                     result=True
+#                 value = value.get(k,default)
+#     else:
+#         if field in data.keys():
+#             result=True
+#         value = data.get(field,default)
+#     return value,result
+# test_dict={'server': {'web':{'name':'admin','password':'123'}}}
+# print(assert_field_exists(test_dict,'name'))
+
+from utils.config_loader import config
+
+data = config.get('user_login_flow')
+print(data)

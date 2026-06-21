@@ -25,7 +25,7 @@ phone_valid_api:
         url: https://apis.juhe.cn/mobile/get
         params:
           phone: 18888888888
-          key: cc4c955e2e541969bcf0f5f9eb0b1540
+          key: ${JUHE_API_KEY}
           dtype: json
     - response:
         status_code: 200
@@ -35,11 +35,32 @@ phone_valid_api:
           error_code: 0
           result: "*"  # 任何内容都匹配
 #TODO关键信息隐藏
-mock_server:
+mock_login_server:
   base_url: "http://127.0.0.1:5000"
   test_account:
-    username: "admin"
-    password: "123456"
+    username: ${MOCK_USERNAME}
+    password: ${MOCK_PASSWORD}
   wrong_account:
     username: "admin"
     password: "wrong"
+
+user_login_flow:
+  name: 登录后访问业务接口流程校验
+  steps:
+    - request:
+        method: post
+        url: http://127.0.0.1:5000/api/login
+        json:
+          username: ${MOCK_USERNAME}
+          password: ${MOCK_PASSWORD}
+    - extract:
+        token: "$.data.token"
+    - request:
+        method: get
+        url: http://127.0.0.1:5000/api/order/list
+        headers:
+          Authorization: "Bearer ${token}"
+    - response:
+        status_code: 200
+        json:
+          code: 200

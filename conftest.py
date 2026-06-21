@@ -35,9 +35,9 @@ def logged_in_client(api_client):
 
 @pytest.fixture(scope="session")
 def get_token():
-    client = ApiClient(base_url=config.get("mock_server.base_url"))
-    token_param = {"username": config.get("mock_server.test_account.username"),
-                   "password": config.get("mock_server.test_account.password")}
+    client = ApiClient(base_url=config.get("mock_login_server.base_url"))
+    token_param = {"username": config.get("mock_login_server.test_account.username"),
+                   "password": config.get("mock_login_server.test_account.password")}
     resp = client.post('/api/login', json=token_param)
     # 先断言状态码，确保响应可用
     assert resp.status_code == 200, f"登录失败，状态码: {resp.status_code}, 响应: {resp.text}"
@@ -49,6 +49,6 @@ def get_token():
 
 @pytest.fixture(scope="function")
 def valid_with_token(get_token):
-    client = ApiClient(base_url=config.get("mock_server.base_url"))
+    client = ApiClient(base_url=config.get("mock_login_server.base_url"))
     client.set_auth_token(get_token)
     yield client
