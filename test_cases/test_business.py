@@ -3,7 +3,7 @@ import allure
 
 @allure.feature("业务接口测试")
 class TestWithConftest:
-    @pytest.mark.business
+    @pytest.mark.webtest
     @allure.story("GET 请求")
     @allure.title("测试 GET 方法返回参数一致")
     def test_get_with_fixture(self, api_client):
@@ -12,7 +12,7 @@ class TestWithConftest:
         assert response.status_code == 200
         assert response.json()["args"]["name"] == "fixture"
 
-    @pytest.mark.business
+    @pytest.mark.webtest
     @allure.story("登录")
     @allure.title("登录模拟测试")
     def test_login_mock(self, logged_in_client):
@@ -21,6 +21,7 @@ class TestWithConftest:
         response = logged_in_client.get("/get")
         assert response.status_code == 200
 
+    @pytest.mark.webtest
     @allure.story("POST 请求")
     @allure.title("测试 POST JSON 数据")
     def test_post_with_allure(self, api_client):

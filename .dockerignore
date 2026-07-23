@@ -1,0 +1,21 @@
+# 忽略这些文件和目录
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+.git/
+.gitignore
+.env
+allure-results/
+allure-report/
+reports/
+*.log
+.DS_Store

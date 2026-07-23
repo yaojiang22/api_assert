@@ -1,0 +1,27 @@
+version: '3'
+
+services:
+  # Mock 服务
+  mock-server:
+    image: mock-server
+    command: python mock/mock_server.py
+    ports:
+      - "5000:5000"
+    networks:
+      - test-network
+
+  # 测试执行
+  test-runner:
+    image: api_assert
+    command: pytest -v --alluredir=allure-results
+    depends_on:
+      - mock-server
+    environment:
+      - MOCK_BASE_URL=http://mock-server:5000
+    networks:
+      - test-network
+    volumes:
+      - ./allure-results:/app/allure-results   # 把结果保存到本地
+
+networks:
+  test-network:

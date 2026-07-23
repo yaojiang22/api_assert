@@ -1,0 +1,10 @@
+requests
+pytest
+pyyaml
+allure-pytest
+Flask
+jsonpath
+jsonschema
+python-dotenv
+pytest-result-log
+allure-python-commons

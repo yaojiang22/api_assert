@@ -1,5 +1,5 @@
 import requests
-import responses_validator
+from utils.responses_validator import validator
 import logging
 import re
 import allure
@@ -33,7 +33,7 @@ def runner(k, v, my_var):
             case 'response':
                 with allure.step(f"校验响应: 期望状态码 {v.get('status_code', 'N/A')}"):
                     logger.info("执行响应校验...")
-                    responses_validator.validator(my_var['resp'], **v)
+                    validator(my_var['resp'], **v)
                     result = True
             # 变量提取
             case 'extract':
@@ -88,7 +88,7 @@ def _replace_vars_in_dict(data, context: dict):
     if isinstance(data, dict):
         return {k: _replace_vars_in_dict(v, context) for k, v in data.items()}
     elif isinstance(data, list):
-        return [_replace_vars_in_dict(item, context) for item in data]
+        return [_replace_vars_in_list(item, context) for item in data]
     elif isinstance(data, str):
         return _replace_vars_in_string(data, context)
     else:

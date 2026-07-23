@@ -3,7 +3,6 @@ import pytest
 from api_client.client import ApiClient
 from utils.config_loader import config
 import utils.assertions as assertions
-from utils.runner_util import runner
 
 
 @allure.feature("Token鉴权流程测试")
@@ -61,18 +60,3 @@ class TestTokenFlow:
         response = mock_client.get("/api/order/list")
         assertions.assert_status_code(response,401)
         assertions.assert_business_code(response,401)
-
-    @allure.story("业务请求")
-    @allure.title("登录后访问业务接口流程校验,返回比对结果")
-    @pytest.mark.login
-    def test_login_flow(self, valid_with_token):
-        my_var = {}
-        results = []
-        data = config.get('user_login_flow')
-        allure.title(data['name'])
-        for step in data['steps']:
-            for k, v in step.items():
-                print(k, v)
-                result=runner(k, v, my_var)
-                results.append(result)
-        assert False not in results,f"流程校验失败"

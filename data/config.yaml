@@ -3,11 +3,11 @@ environment: dev
 
 # 各环境地址
 dev:
-  base_url: https://httpbin.org
+  base_url: https://postman-echo.com
   time_out: 10
 
 staging:
-  base_url: https://staging.httpbin.org
+  base_url: https://postman-echo.com
   time_out: 15
 
 # 测试账号（示例）
