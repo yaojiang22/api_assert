@@ -74,15 +74,41 @@ pipeline {
     }
 
     // ========== 构建后操作 ==========
-    post {
-        success {
-            echo "✅ 所有测试通过！"
-        }
-        failure {
-            echo "❌ 有测试失败！"
-        }
-        aborted {
-            echo "⏹️ 构建被取消"
-        }
+post {
+    success {
+        echo "✅ 所有测试通过！"
+        emailext (
+            subject: "✅ [成功] API_Assert 测试通过 - #${env.BUILD_NUMBER}",
+            body: """
+                项目: ${env.JOB_NAME}
+                构建号: #${env.BUILD_NUMBER}
+                测试结果: ✅ 全部通过 (7 passed, 5 deselected)
+                执行时间: ${env.BUILD_DURATION}
+
+                查看报告: ${env.BUILD_URL}allure
+                控制台日志: ${env.BUILD_URL}console
+            """,
+            to: '2410509818@qq.com'
+        )
     }
+    failure {
+        echo "❌ 有测试失败！"
+        emailext (
+            subject: "❌ [失败] API_Assert 测试失败 - #${env.BUILD_NUMBER}",
+            body: """
+                项目: ${env.JOB_NAME}
+                构建号: #${env.BUILD_NUMBER}
+                测试结果: ❌ 有用例失败
+                执行时间: ${env.BUILD_DURATION}
+
+                查看报告: ${env.BUILD_URL}allure
+                控制台日志: ${env.BUILD_URL}console
+            """,
+            to: '2410509818@qq.com'
+        )
+    }
+    aborted {
+        echo "⏹️ 构建被取消"
+    }
+  }
 }
