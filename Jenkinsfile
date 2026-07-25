@@ -34,7 +34,7 @@ pipeline {
             steps {
                 script {
                     sh 'docker rm -f mock-server 2>/dev/null || true'
-                    sh 'docker run -d -p 5000:5000 --name mock-server api_assert python mock/app.py'
+                    sh 'docker run -d -p 5000:5000 --name mock-server api_assert python mock/mock_server.py'
                     sleep 3
                 }
                 echo "✅ Mock 服务启动成功"
